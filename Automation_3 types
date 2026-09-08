@@ -1,0 +1,44 @@
+#Handle check box
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+import time
+
+driver = webdriver.Chrome()
+url="https://www.tutorialspoint.com/selenium/practice/selenium_automation_practice.php"
+driver.get(url)
+time.sleep(2)
+
+hobbies=WebDriverWait(driver,10).until(
+    EC.element_to_be_clickable((By.ID,"hobbies"))
+)
+hobbies.click() 
+time.sleep(5)
+
+#Alert handle
+import time
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+driver=webdriver.Chrome()
+url="https://demo.automationtesting.in/Alerts.html"
+driver.get(url)
+time.sleep(2)
+
+driver.maximize_window()
+
+wait=WebDriverWait(driver,10)
+simple_alert=wait.until(
+    EC.element_to_be_clickable((By.XPATH,'//*[@id="OKTab"]/button'))
+)
+simple_alert.click()
+time.sleep(5)
+
+alerts=driver.switch_to.alert
+print("Alert text is ok")
+alerts.accept()
+time.sleep(5)
+driver.quit()
